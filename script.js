@@ -66,23 +66,27 @@ renderMenu();
 
 
 function renderMenu() {
-	verkaufSelect = document.createElement("select");
+	const verkaufRow = itemList.firstChild;
+    verkaufRow.replaceChildren();
+
+
+	const verkaufSelect = document.createElement("select");
 	verkaufSelect.id = "verkaufSelect";
 
 		for (index of verkauf) {
 			for (verkauf of index){
-				option = document.createElement("option");
+				const option = document.createElement("option");
 				option.value = verkauf.id;
 				option.textContent = verkauf.name;
 				verkaufSelect.appendChild(option);
 			}
 		}
-		optionNew = document.createElement("option");
+		const optionNew = document.createElement("option");
 		optionNew.value = "new";
 		optionNew.textContent = "Neuer Verkauf";
 		verkaufSelect.appendChild(optionNew);
 
-	menu.appendChild(verkaufSelect);
+	verkaufRow.appendChild(verkaufSelect);
 }
 
 
