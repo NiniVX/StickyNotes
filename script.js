@@ -25,8 +25,8 @@ import {
 // < Variablen >
 let selectedVerkauf;
 
-let IdVerkauf;
-let IdNotes;
+let VerkaufId;
+let NotesId;
 
 let verkauf = {};
 let notes = {};
@@ -68,11 +68,25 @@ function renderMenu() {
 
 function openVerkauf(verkaufId) {
   return onSnapshot(
-    query(collection(db, "verkaeufe", verkaufId, "notes"), orderBy("createdAt")),
+    query(collection(db, "verkauf", verkaufId, "notes"), orderBy("createdAt")),
     (snap) => {
       notes = {};
       snap.forEach(d => { notes[d.id] = { id: d.id, ...d.data() }; });
       render();
+    }
+  );
+}
+
+function wechsleVerkauf(verkaufId) {
+  if (unsubNotes) unsubNotes();
+
+  notes = {};
+  unsubNotes = onSnapshot(
+    query(collection(db, "verkauf", verkaufId, "notes"), orderBy("createdAt")),
+    (snap) => {
+      notes = {};
+      snap.forEach(d => { notes[d.id] = { id: d.id, ...d.data() }; });
+      renderNotes();
     }
   );
 }
