@@ -6,6 +6,12 @@
         --text-color: #FFFFFF;
         --input-color: #363636;
         --input-border: #6fdef1;
+        --warn-color: #e9c65d;
+        --warn-color: #c79f26;
+        --warn-text: #ede7d4;
+        --remove-color: #c42323;
+        --remove-border: #551010;
+        --accent-color: #363636;
 }
 
 
@@ -59,11 +65,44 @@ body {
     gap: 0.5rem;
 }
 
+.basic-button-row {
+    justify-content: center;
+}
+
+.basic-button-row button {
+    width: 17rem;
+    height: 1.5rem;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--input-color);
+    color: var(--text-color);
+}
+
+.remove-button-row button {
+    width: 17rem;
+    height: 1.5rem;
+    border: 1px solid var(--remove-border);
+    border-radius: 5px;
+    background-color: var(--remove-color);
+    margin-top: 0rem;
+}
+
 .basic-title {
     text-align: center;
 }
 
+.warn-row {
+    justify-content: center;
+}
 
+.warn-row span {
+    color: var(--warn-text);
+    background-color: var(--warn-color);
+    border: 1px solid var(--warn-color);
+    border-radius: 5px;
+    text-align: center;
+    width: 17rem;
+}
 
 
 .basic-row input {
@@ -79,9 +118,57 @@ body {
 
 .basic-row select {
     text-align: center;
-    width: 6rem;
+    width: 9rem;
     padding: 0.25rem;
     border: 1px solid var(--input-border);
     border-radius: 5px;
     background-color: var(--input-color);
+    color: var(--text-color);
+}
+
+.editor-row input {
+    width: 11rem;
+    color: var(--text-color);
+}
+
+.adder-row input {
+    width: 12rem;
+    color: var(--text-color);
+}
+
+.adder-row select {
+    width: 12rem;
+    color: var(--text-color);
+}
+
+.adder-row label {
+    width: 5.9rem;
+}
+
+
+.editor-box {
+    height: 100%;
+    width: 100%;
+    background-color: var(--accent-color);
+    border-radius: 10px;
+}
+
+.basic-sub-box {
+    max-width: 350px;
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--box-color);
+    border: 2px solid var(--box-border);
+    border-radius: 10px;
+    box-shadow:0.02rem 0.02rem 5px var(--box-shadow) ;
+}
+
+.basic-sub-box span {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+    text-align: center;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+    hyphens: auto;
 }
