@@ -4,6 +4,8 @@
         --box-border: #6fdef1;
         --box-shadow: #111111;
         --text-color: #FFFFFF;
+        --input-color: #363636;
+        --input-border: #6fdef1;
 }
 
 
@@ -68,7 +70,7 @@ body {
     text-align: center;
     width: 2.25rem;
     padding: 0.25rem;
-    border: 1px solid var(--accent-color);
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     background-color: var(--input-color);
     appearance: textfield;
@@ -79,7 +81,7 @@ body {
     text-align: center;
     width: 6rem;
     padding: 0.25rem;
-    border: 1px solid var(--accent-color);
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     background-color: var(--input-color);
 }

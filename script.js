@@ -66,7 +66,7 @@ renderMenu();
 
 
 function renderMenu() {
-	const verkaufRow = menu.firstChild;
+	const verkaufRow = menu.firstElementChild;
     verkaufRow.replaceChildren();
 
 
