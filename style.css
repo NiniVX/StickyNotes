@@ -1,0 +1,50 @@
+:root {
+        --bg-color: #000000;
+        --box-background: #333333;
+        --box-border: #6fdef1;
+        --box-shadow: #111111;
+        --text-color: #FFFFFF;
+}
+
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+}
+
+.page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem;
+
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (max-width: 700px) {
+    .page {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.basic-box {
+    max-width: 350px;
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--box-background);
+    border: 2px solid var(--box-border);
+    border-radius: 10px;
+    color: var(--text-color);
+}
+
+.basic-title {
+    text-align: center;
+}
