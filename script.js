@@ -86,6 +86,11 @@ function renderMenu() {
 		optionNew.textContent = "Neuer Verkauf";
 		verkaufSelect.appendChild(optionNew);
 
+	verkaufSelect.addEventListener("change", (e) => {
+		if (e.target.value === "new") {neuerVerkauf();}
+		else {wechsleVerkauf(e.target.value);}
+	});
+
 	verkaufRow.appendChild(verkaufSelect);
 }
 
