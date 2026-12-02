@@ -43,7 +43,7 @@ const menu = document.getElementById("menu-list");
 
 onSnapshot(collection(db, "verkauf"), (snap) => {
   verkauf = {};
-  snap.forEach(d => { verkauf[d.id] = { id: d.id, ...d.data() }; });
+  snap.forEach(d => { verkauf[d.id] = { id: d.id }; });
   render();
 });
 
@@ -56,6 +56,8 @@ render();
 // -------------------------
 
 function render() {
+    window.verkauf = verkauf;
+
     renderMenu();
 }
 
