@@ -41,6 +41,8 @@ const menu = document.getElementById("menu-list");
 // ----- < Code > -----
 // --------------------
 
+console.log("script.js geladen");
+
 onSnapshot(collection(db, "verkauf"), (snap) => {
   verkauf = {};
   snap.forEach(d => { verkauf[d.id] = { id: d.id }; });
@@ -52,7 +54,6 @@ onSnapshot(collection(db, "verkauf"), (snap) => {
 });
 
 
-render();
 
 
 // -------------------------
