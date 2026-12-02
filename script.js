@@ -6,17 +6,17 @@
 // < Database>
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
-  getFirestore, collection, addDoc, onSnapshot,
-  doc, updateDoc, query, orderBy, serverTimestamp
+    getFirestore, collection, addDoc, onSnapshot,
+    doc, updateDoc, query, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDVsk6NLIiH-TxwbpL2Efv1BO2hylo-_U0",
-    authDomain: "abiorgan-sticky-notes.firebaseapp.com",
-    projectId: "abiorgan-sticky-notes",
-    storageBucket: "abiorgan-sticky-notes.firebasestorage.app",
-    messagingSenderId: "866921124185",
-    appId: "1:866921124185:web:752d1ec05d8f826221bc48"
+        apiKey: "AIzaSyDVsk6NLIiH-TxwbpL2Efv1BO2hylo-_U0",
+        authDomain: "abiorgan-sticky-notes.firebaseapp.com",
+        projectId: "abiorgan-sticky-notes",
+        storageBucket: "abiorgan-sticky-notes.firebasestorage.app",
+        messagingSenderId: "866921124185",
+        appId: "1:866921124185:web:752d1ec05d8f826221bc48"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -44,13 +44,12 @@ const menu = document.getElementById("menu-list");
 console.log("script.js geladen");
 
 onSnapshot(collection(db, "verkauf"), (snap) => {
-  verkauf = {};
-  snap.forEach(d => { verkauf[d.id] = { id: d.id }; });
+    verkauf = {};
+    snap.forEach(d => { verkauf[d.id] = { id: d.id, ...d.data() }; });
 
-  window.verkauf = verkauf;      // <- für die Browser-Konsole sichtbar machen
-  console.log("Snapshot:", snap.size, verkauf);
+    window.verkauf = verkauf;
 
-  render();
+    render();
 });
 
 
@@ -61,14 +60,29 @@ onSnapshot(collection(db, "verkauf"), (snap) => {
 // -------------------------
 
 function render() {
-
-    renderMenu();
+renderMenu();
 }
 
 
 
 function renderMenu() {
+	verkaufSelect = document.createElement("select");
+	verkaufSelect.id = "verkaufSelect";
 
+		for (index of verkauf) {
+			for (verkauf of index){
+				option = document.createElement("option");
+				option.value = verkauf.id;
+				option.textContent = verkauf.name;
+				verkaufSelect.appendChild(option);
+			}
+		}
+		optionNew = document.createElement("option");
+		optionNew.value = "new";
+		optionNew.textContent = "Neuer Verkauf";
+		verkaufSelect.appendChild(optionNew);
+
+	menu.appendChild(verkaufSelect);
 }
 
 
