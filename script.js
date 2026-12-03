@@ -255,7 +255,7 @@ function renderNotesSub(vid) {
 
 		// Create Button
 		let buttonBox = document.createElement("div");
-		buttonBox.className = "basic-button-row basic-row";
+		buttonBox.className = "basic-button-row create-button-row basic-row";
 
 		let equipButton = document.createElement("button");
 		equipButton.type = "button";
@@ -289,6 +289,9 @@ function renderNotesSub(vid) {
 		if (preset.color === "white" || preset.color === "yellow") {
 			title.style.color = "black";
 		}
+
+		if (preset.color === "purple") {box.style.borderColor = "darkmagenta";}
+		if (preset.color === "yellow") {box.style.borderColor = "gold";}
 
 		editor.appendChild(box);
 	}
@@ -391,7 +394,7 @@ function renderNotes(vid) {
 		box.appendChild(title);
 
 		const buttonBox = document.createElement("div");
-		buttonBox.className = "basic-button-row basic-row";
+		buttonBox.className = "basic-button-row progress-button-row basic-row";
 
 		const equipButton = document.createElement("button");
 		equipButton.type = "button";
@@ -411,6 +414,9 @@ function renderNotes(vid) {
 					[`notes.${noteKey}`]: deleteField()
 				});
 			});
+
+			buttonBox.classList.add("create-button-row");
+			buttonBox.classList.remove("progress-button-row");
 		}
 
 		buttonBox.appendChild(equipButton);
@@ -423,7 +429,13 @@ function renderNotes(vid) {
 			title.style.color = "black";
 		}
 
+		if (note.color === "purple") {box.style.borderColor = "darkmagenta";}
+		if (note.color === "yellow") {box.style.borderColor = "gold";}
+
 		notesList.appendChild(box);
+
+		if (note.status === "new") {box.classList.add("note-new");}
+		if (note.status === "wip") {box.classList.add("note-wip");}
 	}
 }
 
